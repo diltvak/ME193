@@ -25,6 +25,25 @@ Each Pico prints its IP over USB serial at boot (`[left leg] Pico IP address: ..
 **No hardware?** In one terminal `python3 fake_pico.py` (add `--loss 0.05` to simulate Wi-Fi drops), in another
 `python3 receiver.py --left 127.0.0.1:5006 --right 127.0.0.1:5007`.
 
+## Without the building Wi-Fi (Pico-hosted network)
+
+Use `pico_host.py` and `pico_client.py` instead of `pico_main.py`. The host Pico creates its own Wi-Fi network,
+and the other Pico and your computer join it. The IPs never change:
+
+| Device | File (saved as `main.py`) | IP |
+|---|---|---|
+| Left-leg Pico (host) | `pico_host.py` | `192.168.4.1` |
+| Right-leg Pico (client) | `pico_client.py` | `192.168.4.2` |
+| Your computer | - | `192.168.4.x` (automatic) |
+
+1. Flash `pico_host.py` to the left Pico and `pico_client.py` to the right Pico, each saved as `main.py`.
+2. Power both Picos. The host's network appears within a few seconds; the client keeps retrying until it finds it.
+3. Join the Wi-Fi network **FitbitLegs** (password `jumbolegs1852`) on your computer. It has no internet; that is expected.
+4. `python3 receiver.py --left 192.168.4.1 --right 192.168.4.2` (same flags for `receiver_labeled.py` and `navigator.navigate`).
+
+To change the network name or password, edit `AP_SSID`/`AP_PASSWORD` in `pico_host.py` **and**
+`WIFI_SSID`/`WIFI_PASSWORD` in `pico_client.py` to match. To go back to the building Wi-Fi, flash `pico_main.py` again.
+
 ## How it works
 
 - The PC sends `hello` once a second to each Pico from one UDP socket; each Pico streams back to it and the packets

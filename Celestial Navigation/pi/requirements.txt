@@ -1,0 +1,5 @@
+# Use opencv-python instead of opencv-python-headless if you want the GUI
+# window (Pi with a desktop). Headless mode works with either.
+onnxruntime
+opencv-python-headless
+numpy

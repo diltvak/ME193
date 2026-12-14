@@ -1,0 +1,22 @@
+# Example systemd unit. Edit User and the paths, then:
+#   sudo cp celestial.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now celestial
+[Unit]
+Description=Celestial object classifier
+After=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/celestial
+ExecStart=/home/pi/celestial/venv/bin/python /home/pi/celestial/infer.py --headless --only planets --threshold 0.5 --model model.onnx --labels labels.txt
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+# Resource limits enforced by the OS (the Pi is shared with other programs)
+MemoryMax=4G
+CPUQuota=200%
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

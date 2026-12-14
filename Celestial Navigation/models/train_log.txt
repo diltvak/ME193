@@ -1,0 +1,48 @@
+Active classes (23/23), 8434 images:
+   0 orion          352
+   1 delphinus      316
+   2 cygnus         354
+   3 aquarius       325
+   4 capricornus    337
+   5 pisces         336
+   6 aries          324
+   7 taurus         348
+   8 gemini         324
+   9 cancer         329
+  10 leo            314
+  11 virgo          327
+  12 libra          323
+  13 moon           255
+  14 sun            403
+  15 mercury        382
+  16 venus          356
+  17 mars           337
+  18 jupiter        341
+  19 saturn         368
+  20 uranus         325
+  21 neptune        492
+  22 none           866
+Train 7170 / val 1264 images, device=mps, arch=mobilenet_v3_large, rotation=±180°
+[head  1/5] train loss 1.078 acc 0.761 | val loss 0.722 acc 0.898 |  22.9s  * saved
+[head  2/5] train loss 0.643 acc 0.916 | val loss 0.578 acc 0.936 |   9.9s  * saved
+[head  3/5] train loss 0.556 acc 0.952 | val loss 0.519 acc 0.956 |   8.8s  * saved
+[head  4/5] train loss 0.525 acc 0.960 | val loss 0.497 acc 0.968 |   8.7s  * saved
+[head  5/5] train loss 0.501 acc 0.969 | val loss 0.492 acc 0.975 |   8.9s  * saved
+[fine  1/15] train loss 0.525 acc 0.962 | val loss 0.436 acc 0.992 |  15.9s  * saved
+[fine  2/15] train loss 0.443 acc 0.988 | val loss 0.413 acc 0.996 |  15.6s  * saved
+[fine  3/15] train loss 0.417 acc 0.994 | val loss 0.406 acc 0.994 |  15.6s
+[fine  4/15] train loss 0.408 acc 0.995 | val loss 0.391 acc 0.998 |  16.2s  * saved
+[fine  5/15] train loss 0.399 acc 0.998 | val loss 0.390 acc 0.995 |  15.6s
+[fine  6/15] train loss 0.391 acc 0.998 | val loss 0.380 acc 0.997 |  15.7s
+[fine  7/15] train loss 0.386 acc 0.999 | val loss 0.378 acc 0.998 |  15.7s  * saved
+[fine  8/15] train loss 0.383 acc 0.999 | val loss 0.374 acc 1.000 |  15.8s  * saved
+[fine  9/15] train loss 0.381 acc 0.998 | val loss 0.371 acc 1.000 |  15.8s  * saved
+[fine 10/15] train loss 0.377 acc 0.999 | val loss 0.370 acc 1.000 |  15.8s  * saved
+[fine 11/15] train loss 0.376 acc 0.999 | val loss 0.369 acc 1.000 |  15.8s  * saved
+[fine 12/15] train loss 0.374 acc 0.999 | val loss 0.367 acc 1.000 |  15.8s  * saved
+[fine 13/15] train loss 0.373 acc 0.999 | val loss 0.366 acc 1.000 |  15.8s  * saved
+[fine 14/15] train loss 0.372 acc 1.000 | val loss 0.366 acc 1.000 |  15.9s  * saved
+[fine 15/15] train loss 0.373 acc 0.999 | val loss 0.366 acc 1.000 |  15.6s
+
+Best val accuracy 1.000. Saved /Users/davidlitvak/Desktop/ME193/Celestial Navigation/models/best.pt and /Users/davidlitvak/Desktop/ME193/Celestial Navigation/models/labels.txt.
+Next: python scripts/evaluate.py
